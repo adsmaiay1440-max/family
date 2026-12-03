@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0b26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مصاريف الشهر">
+<meta name="application-name" content="مصاريف الشهر العائلية">
+<meta name="description" content="مصاريف العائلة الشهرية مقسومة بالنص بدقّة وأناقة">
+<title>مصاريف الشهر العائلية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b26; --txt:#f4f2ff; --mut:#a7a4cc; --line:rgba(255,255,255,.11);
+  --card:rgba(22,24,66,.72); --card2:rgba(255,255,255,.06);
+  --gold:#f5c55a; --gold2:#ffe08f; --vio:#8b6cff; --blue:#4f9dff; --teal:#21c8b4; --grn:#36d98f; --red:#ff6b86; --pink:#ff8fb1;
+  --g-main:linear-gradient(135deg,#8b6cff 0%,#4f9dff 100%);
+  --g-teal:linear-gradient(135deg,#21c8b4 0%,#3b5bdb 100%);
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{min-height:100vh;color:var(--txt);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  padding-bottom:calc(env(safe-area-inset-bottom) + 40px);
+  background:
+    radial-gradient(1100px 600px at 110% -10%,rgba(139,108,255,.32),transparent 60%),
+    radial-gradient(900px 500px at -20% 20%,rgba(33,200,180,.14),transparent 60%),
+    radial-gradient(800px 600px at 50% 120%,rgba(79,157,255,.18),transparent 60%),
+    linear-gradient(180deg,#0a0b26 0%,#15123f 55%,#0a0b26 100%);
+  background-attachment:fixed;overflow-x:hidden}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;opacity:.15;animation:twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--de,0s)}
+@keyframes twinkle{0%,100%{opacity:.08;transform:scale(.5)}50%{opacity:var(--o,.9);transform:scale(1)}}
+.shoot{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 8px 2px rgba(255,255,255,.9);opacity:0;animation:shoot var(--sd,9s) linear infinite;animation-delay:var(--sde,2s);will-change:transform,opacity}
+.shoot::after{content:"";position:absolute;top:50%;right:1px;width:110px;height:1.8px;transform:translateY(-50%);transform-origin:right center;background:linear-gradient(90deg,transparent,rgba(255,255,255,.88));border-radius:2px}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(152deg)}5%{opacity:1}20%{opacity:1}34%{opacity:0;transform:translate(-360px,190px) rotate(152deg)}100%{opacity:0}}
+.wrap{position:relative;z-index:1}
+.container{max-width:780px;margin:0 auto;padding:0 14px}
+.num{font-family:'El Messiri','Tajawal',sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+/* ===== header + ribbon ===== */
+.top{text-align:center;padding:calc(env(safe-area-inset-top) + 18px) 0 16px}
+.logo{width:78px;height:78px;border-radius:22px;box-shadow:0 10px 34px rgba(33,200,180,.35),0 0 0 1px rgba(255,255,255,.15) inset;animation:float 5s ease-in-out infinite}
+.ribbon{position:relative;background:linear-gradient(180deg,rgba(5,6,22,.88),rgba(10,10,34,.88));padding:16px 10px 0;text-align:center;overflow:hidden}
+.ribbon::before,.ribbon::after{content:"";position:absolute;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,transparent,rgba(245,197,90,.25) 10%,var(--gold) 50%,rgba(245,197,90,.25) 90%,transparent);box-shadow:0 0 12px rgba(245,197,90,.6)}
+.ribbon::before{top:0}.ribbon::after{bottom:0}
+.ribbon h1{font-family:'Lalezar','El Messiri',sans-serif;font-weight:400;font-size:34px;line-height:1.25;letter-spacing:.3px;
+  background:linear-gradient(90deg,#c9b8ff,#ffffff 30%,#bfe9ff 55%,#c9b8ff 80%,#ffffff);background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.ribbon p{color:#d9d4ff;font-size:14.5px;margin-top:4px;opacity:.9}
+.ribbon p .sp{color:var(--gold);display:inline-block;animation:twk 2.4s ease-in-out infinite}
+.ticker{margin-top:12px;border-top:1px solid rgba(245,197,90,.15);overflow:hidden;white-space:nowrap;direction:ltr;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-track{display:inline-flex;gap:0;padding:9px 0;animation:tick 34s linear infinite}
+.ticker-track span{direction:rtl;font-size:13px;color:#e8e4ff;padding:0 18px;display:inline-flex;align-items:center;gap:6px}
+.ticker-track span b{color:var(--gold2);font-family:'El Messiri',sans-serif;direction:ltr}
+.ticker-track span i{color:var(--gold);font-style:normal}
+
+/* ===== month bar ===== */
+.monthbar{margin:18px 0 14px;display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.mnav{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--txt);font-size:20px;cursor:pointer;flex-shrink:0;font-family:inherit}
+.mnav:active{transform:scale(.94)}
+.mnav:disabled{opacity:.3}
+.mtitle{flex:1;text-align:center}
+.mtitle b{display:block;font-size:18px;font-weight:800}
+.mtitle small{font-size:12px;color:var(--mut)}
+.allbtn{font-family:inherit;font-size:12px;font-weight:800;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--mut);border-radius:20px;padding:6px 10px;cursor:pointer;margin-top:4px}
+.allbtn.on{background:var(--g-teal);color:#fff;border-color:transparent}
+
+/* ===== stat cards ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 10px 26px rgba(0,0,0,.25);transition:transform .2s}
+.stat:active{transform:translateY(1px)}
+.stat .h{padding:9px 6px;text-align:center;font-weight:800;font-size:13.5px;color:#fff}
+.stat .v{padding:16px 6px 18px;text-align:center;font-size:22px;font-weight:700}
+.s1 .h{background:linear-gradient(135deg,#7a5cff,#5a46d6)} .s1 .v{color:#ffd77a;background:linear-gradient(180deg,rgba(122,92,255,.12),transparent)}
+.s2 .h{background:linear-gradient(135deg,#7a5cff,#5a46d6)} .s2 .v{color:var(--pink);background:linear-gradient(180deg,rgba(255,107,134,.12),transparent)}
+.s3 .h{background:linear-gradient(135deg,#7a5cff,#5a46d6)} .s3 .v{color:var(--grn);background:linear-gradient(180deg,rgba(54,217,143,.12),transparent)}
+.balance{margin-top:10px;border-radius:var(--r);padding:16px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(33,200,180,.22),rgba(59,91,219,.25));border:1px solid rgba(110,200,255,.35)}
+.balance::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);animation:sweep 5.5s ease-in-out infinite}
+.balance .row1{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.balance .lbl{font-size:13.5px;color:#d6f3ff}
+.balance .big{font-size:32px;font-weight:700;color:#fff;margin-top:2px}
+.balance .sub{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1}
+.balance .sub div{flex:1;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 10px;font-size:11.5px;color:#cfe6ff}
+.balance .sub b{display:block;color:#fff;font-size:15px;margin-top:2px}
+.pill{font-size:12px;font-weight:800;padding:6px 10px;border-radius:20px;background:rgba(0,0,0,.25);white-space:nowrap}
+.progress{height:8px;border-radius:8px;background:rgba(0,0,0,.25);margin-top:12px;overflow:hidden;position:relative;z-index:1}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--grn),#7ff0ff);border-radius:8px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+
+/* ===== buttons ===== */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.btn{font-family:inherit;font-size:15px;font-weight:800;color:var(--txt);padding:15px 12px;border-radius:16px;cursor:pointer;
+  background:rgba(30,30,80,.65);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s,box-shadow .2s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn:active{transform:scale(.97)}
+.btn.wide{grid-column:1/-1}
+.btn.main{background:var(--g-main);border:0;font-size:16.5px;padding:17px;box-shadow:0 12px 30px rgba(110,110,255,.4);position:relative;overflow:hidden}
+.btn.main::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:btnshine 3.8s ease-in-out infinite}
+.btn.teal{background:var(--g-teal);border:0;box-shadow:0 10px 24px rgba(33,200,180,.3)}
+.btn.install{background:linear-gradient(135deg,#36d98f,#14a06a);border:0;color:#03220f;box-shadow:0 10px 24px rgba(54,217,143,.3)}
+.btn.sm{padding:9px 12px;font-size:13px;border-radius:12px}
+.btn.ghost{background:transparent}
+.btn.danger{background:rgba(255,107,134,.14);border-color:rgba(255,107,134,.4);color:#ffc0cc}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#e8a73a);border:0;color:#241703}
+
+/* ===== sections ===== */
+.sec{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 10px}
+.sec h2{font-family:'El Messiri',sans-serif;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec .tag{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.07);color:var(--mut);border:1px solid var(--line)}
+.panel{border-radius:var(--r);background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+
+.debt{padding:14px;background:linear-gradient(135deg,rgba(255,107,134,.13),rgba(22,24,66,.75));border-color:rgba(255,107,134,.3)}
+.note{font-size:12px;color:#ffc6d1;background:rgba(255,107,134,.13);padding:6px 10px;border-radius:10px;display:inline-block;margin-bottom:10px}
+.debt-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.debt-top .num{font-size:28px;font-weight:700;color:#ffb3c2}
+
+.cat{margin-bottom:12px;overflow:hidden;animation:pop .35s ease both}
+.cat-head{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+.cat-ico{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(139,108,255,.35),rgba(79,157,255,.25));border:1px solid rgba(255,255,255,.12)}
+.cat-info{flex:1;min-width:0}
+.cat-name{font-weight:800;font-size:16.5px}
+.cat-sub{font-size:12px;color:var(--mut);margin-top:3px}
+.cat-amt{text-align:left}
+.cat-amt .num{font-size:20px;font-weight:700;color:var(--gold2)}
+.cat-amt span{display:block;font-size:11px;color:var(--mut)}
+.chev{color:var(--mut);transition:transform .25s;font-size:13px;margin-inline-start:2px}
+.cat.open .chev{transform:rotate(-90deg)}
+.cat-body{display:none;border-top:1px solid var(--line);padding:10px 12px 14px}
+.cat.open .cat-body{display:block;animation:fade .25s}
+.halves{display:flex;gap:8px;margin-bottom:8px}
+.halves div{flex:1;background:rgba(0,0,0,.24);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--mut)}
+.halves b{display:block;color:var(--txt);font-size:15px;margin-top:2px}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tools .btn{flex:1}
+
+.item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;box-shadow:0 0 10px currentColor}
+.item .info{flex:1;min-width:0}
+.item .t{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .d{font-size:12px;color:var(--mut);margin-top:3px}
+.item .a{font-weight:700;font-size:16px;white-space:nowrap}
+.item .x{background:none;border:0;color:var(--mut);font-size:15px;cursor:pointer;padding:6px;border-radius:9px}
+.item .x:active{background:rgba(255,107,134,.2)}
+.empty{text-align:center;color:var(--mut);padding:18px 8px;font-size:14px}
+.empty .e{font-size:32px;display:block;margin-bottom:6px;animation:float 4s ease-in-out infinite}
+
+.pay{padding:16px;background:linear-gradient(135deg,rgba(54,217,143,.15),rgba(22,24,66,.78));border-color:rgba(54,217,143,.35)}
+.pay-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pay-top .l{font-size:13px;color:var(--mut)}
+.pay-top .num{font-size:32px;font-weight:700;color:var(--grn)}
+.pay-hist{margin-top:12px}
+.run{font-size:11px;color:var(--teal);font-weight:800}
+
+/* ===== modal ===== */
+.modal{position:fixed;inset:0;background:rgba(3,4,18,.7);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.show{display:flex;animation:fade .2s}
+.sheet{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:linear-gradient(180deg,#1c1a55,#0f0f36);border:1px solid var(--line);border-bottom:0;
+  border-radius:28px 28px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom) + 18px);animation:up .28s cubic-bezier(.2,.8,.2,1);position:relative}
+.sheet::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.2);margin:0 auto 12px}
+@media(min-width:620px){.modal{align-items:center}.sheet{border-radius:28px;border-bottom:1px solid var(--line)}.sheet::before{display:none}}
+.sheet h3{font-family:'El Messiri',sans-serif;font-size:21px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.close{background:rgba(255,255,255,.08);border:0;color:var(--txt);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
+label.f{display:block;font-size:13px;color:var(--mut);margin:12px 2px 6px;font-weight:700}
+input,textarea{width:100%;font-family:inherit;font-size:16px;color:var(--txt);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,157,255,.2)}
+input.amt{font-family:'El Messiri',sans-serif;font-size:24px;text-align:center;direction:ltr}
+textarea{min-height:70px;resize:vertical}
+input[type=date]{color-scheme:dark}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);padding:9px 13px;border-radius:30px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--g-main);border-color:transparent;box-shadow:0 6px 16px rgba(110,110,255,.35)}
+.emojis .chip{font-size:21px;padding:6px 10px}
+.foot{display:flex;gap:10px;margin-top:18px}
+.foot .btn{flex:1}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.hint b{color:var(--teal)}
+
+.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 18px);left:50%;transform:translateX(-50%) translateY(140px);background:#22216a;border:1px solid rgba(255,255,255,.16);
+  padding:12px 16px;border-radius:16px;display:flex;align-items:center;gap:12px;z-index:90;transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 12px 30px rgba(0,0,0,.45);font-size:14px;max-width:92vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast button{background:var(--gold);color:#241703;border:0;border-radius:10px;padding:6px 12px;font-family:inherit;font-weight:800;cursor:pointer}
+
+.lg{font-family:'El Messiri',sans-serif;font-size:14px;color:var(--gold2);font-weight:700;margin:16px 4px 4px;display:flex;justify-content:space-between}
+.badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px;margin-inline-start:6px}
+.b-exp{background:rgba(245,197,90,.18);color:var(--gold2)} .b-pay{background:rgba(54,217,143,.18);color:var(--grn)} .b-debt{background:rgba(255,107,134,.18);color:#ffb3c2}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:30px;opacity:.75}
+
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes twk{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sweep{0%,60%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+@keyframes btnshine{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:380px){.stat .v{font-size:18px}.ribbon h1{font-size:29px}}
+/* ===== monthly settlement ===== */
+.settle{margin-top:10px;border-radius:var(--r);padding:14px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(33,200,180,.18),rgba(59,91,219,.22));border:1px solid rgba(110,200,255,.32)}
+.settle::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.10) 50%,transparent 60%);animation:sweep 6s ease-in-out infinite;pointer-events:none}
+.settle h4{font-family:'El Messiri',sans-serif;font-size:16px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.settle h4 small{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:800;color:#cfe6ff;background:rgba(0,0,0,.25);padding:4px 9px;border-radius:20px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.pcol{background:rgba(0,0,0,.24);border-radius:16px;padding:12px;border:1px solid rgba(255,255,255,.07)}
+.pcol .nm{font-family:'El Messiri',sans-serif;font-weight:700;font-size:16.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.pcol .rw{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);padding:3px 0}
+.pcol .rw b{color:var(--txt);font-size:14px}
+.pcol .rm{margin-top:8px;padding-top:9px;border-top:1px solid var(--line);font-weight:800;font-size:12.5px}
+.pcol .rm .num{display:block;font-size:21px;margin-top:2px}
+.rm.due{color:var(--gold2)} .rm.ok{color:var(--grn)} .rm.over{color:#7ff0ff}
+.mprog{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:9px;overflow:hidden}
+.mprog i{display:block;height:100%;width:0;border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.p-me .mprog i{background:linear-gradient(90deg,var(--gold),#ffe9a8)} .p-n .mprog i{background:linear-gradient(90deg,var(--grn),#7ff0ff)}
+.settle-note{text-align:center;font-size:12px;color:#cfe6ff;margin-top:10px;position:relative;z-index:1;opacity:.85}
+.btn.mine{background:linear-gradient(135deg,var(--gold),#e8a73a);border:0;color:#241703;box-shadow:0 10px 24px rgba(245,197,90,.28)}
+.pay.me{background:linear-gradient(135deg,rgba(245,197,90,.15),rgba(22,24,66,.78));border-color:rgba(245,197,90,.35);margin-bottom:12px}
+.pay.me .pay-top .num{color:var(--gold2)}
+.seg{display:flex;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);padding:11px 6px;border-radius:11px;font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer}
+.seg button.on{background:var(--g-main);color:#fff;box-shadow:0 6px 16px rgba(110,110,255,.35)}
+.mcard{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer}
+.mcard .mh{display:flex;justify-content:space-between;align-items:center;font-family:'El Messiri',sans-serif;font-weight:700;font-size:16px;margin-bottom:8px}
+.mcard .mh .num{color:var(--gold2)}
+.mcard .mg{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:var(--mut)}
+.mcard .mg div{background:rgba(255,255,255,.04);border-radius:10px;padding:7px 9px;line-height:1.7}
+.mcard .mg b{font-family:'El Messiri',sans-serif}
+#iosPointer{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;display:none;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+#iosPointer.show{display:flex}
+#iosPointer .bubble{background:var(--g-main);color:#fff;font-weight:800;font-size:13.5px;border-radius:14px;padding:9px 14px;box-shadow:0 12px 30px rgba(0,0,0,.5);white-space:nowrap}
+#iosPointer .arr{font-size:30px;animation:bob 1s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.sync-dot{width:9px;height:9px;border-radius:50%;background:#6e72a8;display:inline-block}
+.sync-dot.on{background:var(--grn);box-shadow:0 0 8px var(--grn)}
+.sync-code{font-size:34px;letter-spacing:8px;text-align:center;color:var(--gold2);margin:4px 0 14px}
+input.code-in{text-align:center;letter-spacing:6px;font-size:22px;text-transform:uppercase;direction:ltr;font-family:'El Messiri',sans-serif}
+</style>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyA83UyiU_PoFL7QfAyEOrobYIgc70TxB9c",
+  authDomain: "om-fawaz.firebaseapp.com",
+  projectId: "om-fawaz",
+  storageBucket: "om-fawaz.firebasestorage.app",
+  messagingSenderId: "102814156710",
+  appId: "1:102814156710:web:b608b379a874343e37f167"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const fdb = getFirestore(app);
+/* نفس مشروع Firebase حق تطبيقاتك السابقة — وثائق هذا التطبيق تبدأ بـ "FAM-" عشان ما تختلط مع غيرها */
+const PREFIX = "FAM-";
+let unsub = null, remoteCb = null;
+const ready = new Promise(res=>{
+  onAuthStateChanged(auth, u=>{ if(u) res(u); });
+  signInAnonymously(auth).catch(err=>{ console.warn("Firebase auth:", err); res(null); });
+});
+const ref = code => doc(fdb, "ledgers", PREFIX + code);
+function watchCode(code){
+  if(unsub){ unsub(); unsub=null; }
+  if(!code) return;
+  unsub = onSnapshot(ref(code), snap=>{
+    if(snap.exists() && !snap.metadata.hasPendingWrites && remoteCb) remoteCb(snap.data());
+  }, err=>console.warn("Firebase watch:", err));
+}
+async function pushState(code, st){
+  if(!code) return false;
+  try{ await setDoc(ref(code), { app:"family-expenses", state: JSON.parse(JSON.stringify(st)), updatedAt: serverTimestamp() }); return true; }
+  catch(err){ console.warn("Firebase push:", err); return false; }
+}
+async function pullOnce(code){
+  try{ const s = await getDoc(ref(code)); return s.exists() ? s.data() : null; }
+  catch(err){ console.warn("Firebase pull:", err); return null; }
+}
+window.CloudSync = { ready, watchCode, pushState, pullOnce, onRemoteUpdate(cb){ remoteCb = cb; } };
+window.dispatchEvent(new Event("cloudsync-ready"));
+</script>
+</head>
+<body>
+<div id="sky"></div>
+<div class="wrap">
+
+  <div class="top"><img class="logo" src="icon-192.png" alt=""></div>
+  <div class="ribbon">
+    <h1>مصاريف الشهر العائلية</h1>
+    <p>كل شهر بحسابه… مقسوم بالنص بالعدل <span class="sp">✦</span></p>
+    <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+  </div>
+
+  <div class="container">
+
+    <div class="monthbar">
+      <button class="mnav" id="mPrev" onclick="shiftMonth(-1)" aria-label="الشهر السابق">›</button>
+      <div class="mtitle">
+        <b id="mName">—</b>
+        <button class="allbtn" onclick="openMonths()">📊 ملخص كل شهر</button>
+      </div>
+      <button class="mnav" id="mNext" onclick="shiftMonth(1)" aria-label="الشهر التالي">‹</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat s1"><div class="h">مصاريف الشهر</div><div class="v num" id="vTotal">0.00</div></div>
+      <div class="stat s2"><div class="h">نص كل واحد</div><div class="v num" id="vHalf">0.00</div></div>
+      <div class="stat s3"><div class="h">المدفوع الشهر</div><div class="v num" id="vPaid">0.00</div></div>
+    </div>
+
+    <div class="settle">
+      <h4><span>⚖️ حساب الشهر</span><small id="stMonth">—</small></h4>
+      <div class="who">
+        <div class="pcol p-me">
+          <div class="nm">🙋‍♂️ أنا</div>
+          <div class="rw"><span>نصيبي</span><b class="num" id="meHalf">0.00</b></div>
+          <div class="rw"><span>دفعت</span><b class="num" id="mePaid">0.00</b></div>
+          <div class="rm" id="meRm"><span id="meRmL">باقي عليّ</span><span class="num" id="meRmV">0.00</span></div>
+          <div class="mprog"><i id="meBar"></i></div>
+        </div>
+        <div class="pcol p-n">
+          <div class="nm">🙋‍♀️ نمارق</div>
+          <div class="rw"><span>نصيبها</span><b class="num" id="nHalf">0.00</b></div>
+          <div class="rw"><span>دفعت</span><b class="num" id="nPaid">0.00</b></div>
+          <div class="rm" id="nRm"><span id="nRmL">باقي عليها</span><span class="num" id="nRmV">0.00</span></div>
+          <div class="mprog"><i id="nBar"></i></div>
+        </div>
+      </div>
+      <div class="settle-note">🔒 كل شهر مستقل — لا يُجمع ولا يُرحَّل شيء للشهر الجاي</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn main wide" onclick="openExpense()">➕ إضافة مصروف جديد</button>
+      <button class="btn mine" onclick="openPay('me')">💵 دفعة مني</button>
+      <button class="btn teal" onclick="openPay('n')">💵 دفعة من نمارق</button>
+      <button class="btn" onclick="openDebt()">📌 إضافة دين</button>
+      <button class="btn" onclick="openCat()">🗂️ خانة جديدة</button>
+      <button class="btn" onclick="openLog()">📜 السجل الكامل</button>
+      <button class="btn" onclick="openBackup()">💾 نسخة احتياطية</button>
+      <button class="btn wide" id="syncBtn" onclick="openSync()"><span class="sync-dot" id="syncDot"></span> 🔗 مزامنة بين الأجهزة <small id="syncCodeLbl" class="num" style="color:var(--gold2)"></small></button>
+      <button class="btn install wide" id="installBtn" onclick="installApp()">📲 حفظ التطبيق على الجوال</button>
+    </div>
+
+    <div class="sec"><h2>📌 ديوني</h2><span class="tag">للعلم فقط · خارج القسمة</span></div>
+    <div class="panel debt" id="debtBox"></div>
+
+    <div class="sec"><h2>🗂️ خانات المصاريف</h2><span class="tag" id="catTag">تتقسم بالنص</span></div>
+    <div id="cats"></div>
+
+    <div class="sec"><h2>💵 مدفوعات الشهر</h2><span class="tag" id="payCount">0 دفعة</span></div>
+    <div class="panel pay me">
+      <div class="pay-top">
+        <div><div class="l">🙋‍♂️ اللي دفعته أنا هذا الشهر</div><div class="num" id="pMe">0.00</div></div>
+        <button class="btn mine sm" onclick="openPay('me')">➕ دفعة</button>
+      </div>
+      <div class="pay-hist" id="payMe"></div>
+    </div>
+    <div class="panel pay">
+      <div class="pay-top">
+        <div><div class="l">🙋‍♀️ اللي دفعته نمارق هذا الشهر</div><div class="num" id="pN">0.00</div></div>
+        <button class="btn teal sm" onclick="openPay('n')">➕ دفعة</button>
+      </div>
+      <div class="pay-hist" id="payN"></div>
+    </div>
+
+    <footer>البيانات محفوظة في جهازك والسحابة (عند تفعيل المزامنة) ✦ مصاريف الشهر العائلية</footer>
+  </div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn">تراجع</button></div>
+<div id="iosPointer"><div class="bubble">اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»</div><div class="arr">⬇️</div></div>
+
+<script>
+/* ================= sky: stars + shooting stars (same as نجم الانتداب) ================= */
+(function sky(){
+  const el=document.getElementById('sky');let h='';
+  for(let i=0;i<78;i++){
+    const size=(Math.random()*2.2+0.6).toFixed(1),top=(Math.random()*100).toFixed(1),left=(Math.random()*100).toFixed(1);
+    const d=(Math.random()*4+2.5).toFixed(1),de=(Math.random()*5).toFixed(1),o=(Math.random()*0.5+0.5).toFixed(2);
+    const tint=Math.random()<0.18?(Math.random()<0.5?'#bfa8ff':'#9ec7ff'):'#fff';
+    h+=`<span class="star" style="width:${size}px;height:${size}px;top:${top}%;left:${left}%;background:${tint};--d:${d}s;--de:${de}s;--o:${o}"></span>`;
+  }
+  for(let i=0;i<3;i++){
+    const top=(Math.random()*35).toFixed(0),left=(Math.random()*45).toFixed(0),sd=(Math.random()*6+8).toFixed(1),sde=(i*4+Math.random()*3).toFixed(1);
+    h+=`<span class="shoot" style="top:${top}%;left:${left}%;--sd:${sd}s;--sde:${sde}s"></span>`;
+  }
+  el.innerHTML=h;
+})();
+
+/* ================= data ================= */
+const KEY='family_expenses_v1';
+const DEFAULT={cats:[{id:'c1',name:'أواه ومنيب',emoji:'👧'},{id:'c2',name:'أبوبكر',emoji:'👦'},{id:'c3',name:'إسماعيل',emoji:'🧒'}],exp:[],pays:[],debts:[]};
+function normalize(d){d=Object.assign({cats:[],exp:[],pays:[],debts:[]},d);d.pays.forEach(p=>{if(p.who!=='me'&&p.who!=='n')p.who='n'});return d}
+let db=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.cats)return normalize(d)}catch(e){}return JSON.parse(JSON.stringify(DEFAULT))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('تعذّر الحفظ على الجهاز')}if(!applyingRemote)cloudPush();render()}
+let applyingRemote=false;
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const r2=n=>Math.round(((+n||0)+Number.EPSILON)*100)/100;
+const fmt=n=>r2(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const dshow=s=>{if(!s)return'';const[y,m,d]=s.split('-');return `${d}/${m}/${y}`};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=a=>a.reduce((t,x)=>t+(+x.amount||0),0);
+const byDate=(a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0);
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const mLabel=m=>{if(!m)return'بدون تاريخ';const[y,mm]=m.split('-');return MONTHS[+mm-1]+' '+y};
+const mOf=x=>(x.date||'').slice(0,7);
+const WHO={me:'أنا',n:'نمارق'};
+const openCats=new Set();
+let curMonth=today().slice(0,7);
+
+/* month calc — each month stands alone */
+function monthCalc(m){
+  const exp=db.exp.filter(x=>mOf(x)===m), total=sum(exp), half=total/2;
+  const me=sum(db.pays.filter(p=>p.who==='me'&&mOf(p)===m)), n=sum(db.pays.filter(p=>p.who==='n'&&mOf(p)===m));
+  return {exp,total,half,me,n,meRem:r2(half-me),nRem:r2(half-n)};
+}
+function monthKeys(){const s=new Set([today().slice(0,7),curMonth]);db.exp.forEach(x=>s.add(mOf(x)));db.pays.forEach(x=>s.add(mOf(x)));s.delete('');return [...s].sort()}
+function shiftMonth(d){let[y,m]=curMonth.split('-').map(Number);m+=d;if(m>12){m=1;y++}if(m<1){m=12;y--}curMonth=`${y}-${String(m).padStart(2,'0')}`;render()}
+
+/* ================= render ================= */
+function setRem(prefix,rem,half,paid,dueTxt,overTxt){
+  const box=$(prefix+'Rm');
+  if(rem>0){box.className='rm due';$(prefix+'RmL').textContent=dueTxt;$(prefix+'RmV').textContent=fmt(rem)}
+  else if(rem<0){box.className='rm over';$(prefix+'RmL').textContent=overTxt;$(prefix+'RmV').textContent=fmt(-rem)}
+  else{box.className='rm ok';$(prefix+'RmL').textContent=half>0?'✅ مسدّد بالكامل':'لا يوجد';$(prefix+'RmV').textContent=fmt(0)}
+  const pct=half>0?Math.min(100,paid/half*100):(paid>0?100:0);
+  requestAnimationFrame(()=>$(prefix+'Bar').style.width=pct+'%');
+}
+function render(){
+  const keys=monthKeys();
+  $('mName').textContent='شهر '+mLabel(curMonth);
+  $('mPrev').disabled=curMonth<=keys[0];
+  $('mNext').disabled=curMonth>=keys[keys.length-1];
+
+  const c=monthCalc(curMonth);
+  $('vTotal').textContent=fmt(c.total);$('vHalf').textContent=fmt(c.half);$('vPaid').textContent=fmt(c.me+c.n);
+  $('stMonth').textContent=mLabel(curMonth);
+  $('meHalf').textContent=fmt(c.half);$('mePaid').textContent=fmt(c.me);
+  $('nHalf').textContent=fmt(c.half);$('nPaid').textContent=fmt(c.n);
+  setRem('me',c.meRem,c.half,c.me,'باقي عليّ','دفعت زيادة');
+  setRem('n',c.nRem,c.half,c.n,'باقي عليها','دفعت زيادة');
+
+  // ticker (this month only)
+  const st=(r,a,b)=>r>0?[a,fmt(r)]:r<0?[b,fmt(-r)]:['مسدّد','✓'];
+  const tk=[['📅','شهر '+mLabel(curMonth),''],['💰','مصاريف الشهر',fmt(c.total)],['➗','نص كل واحد',fmt(c.half)],
+    ['🙋‍♂️','أنا دفعت',fmt(c.me)],['⏳','أنا: '+st(c.meRem,'باقي عليّ','زيادة')[0],st(c.meRem,'','')[1]],
+    ['🙋‍♀️','نمارق دفعت',fmt(c.n)],['⏳','نمارق: '+st(c.nRem,'باقي عليها','زيادة')[0],st(c.nRem,'','')[1]],
+    ...db.cats.map(k=>[k.emoji,k.name,fmt(sum(c.exp.filter(e=>e.catId===k.id)))]),['📌','ديوني (للعلم)',fmt(sum(db.debts))]
+  ].map(([e,l,v])=>`<span>${e} ${esc(l)}${v?` <b>${v}</b>`:''} <i>✦</i></span>`).join('');
+  $('ticker').innerHTML=tk+tk;
+
+  // debts
+  const debts=[...db.debts].sort(byDate);
+  $('debtBox').innerHTML=`<div class="note">لعلمك فقط — منفصلة تماماً عن القسمة والشهور</div>
+    <div class="debt-top"><div><div style="font-size:13px;color:var(--mut)">إجمالي ديوني</div><div class="num">${fmt(sum(db.debts))}</div></div>
+    <button class="btn sm danger" onclick="openDebt()">➕ دين</button></div>
+    ${debts.length?debts.map(x=>item(x,'debt')).join(''):'<div class="empty"><span class="e">🕊️</span>لا توجد ديون مسجّلة</div>'}`;
+
+  // categories (this month)
+  $('catTag').textContent='شهر '+mLabel(curMonth);
+  $('cats').innerHTML=db.cats.map((k,i)=>{
+    const its=c.exp.filter(e=>e.catId===k.id).sort(byDate), t=sum(its);
+    return `<div class="panel cat ${openCats.has(k.id)?'open':''}" id="cat_${k.id}" style="animation-delay:${i*.05}s">
+      <div class="cat-head" onclick="toggleCat('${k.id}')">
+        <div class="cat-ico">${esc(k.emoji||'📁')}</div>
+        <div class="cat-info"><div class="cat-name">${esc(k.name)}</div><div class="cat-sub">${its.length} مصروف هذا الشهر</div></div>
+        <div class="cat-amt"><div class="num">${fmt(t)}</div><span>ريال</span></div>
+        <div class="chev">◀</div>
+      </div>
+      <div class="cat-body">
+        <div class="halves"><div>نصّي<b class="num">${fmt(t/2)}</b></div><div>نص نمارق<b class="num">${fmt(t/2)}</b></div></div>
+        ${its.length?its.map(x=>item(x,'exp')).join(''):'<div class="empty"><span class="e">🧾</span>لا توجد مصاريف هنا في هذا الشهر</div>'}
+        <div class="tools">
+          <button class="btn sm gold" onclick="openExpense('${k.id}')">➕ مصروف</button>
+          <button class="btn sm" onclick="openCat('${k.id}')">✏️ تعديل</button>
+          <button class="btn sm danger" onclick="delCat('${k.id}')">🗑️ حذف</button>
+        </div>
+      </div></div>`}).join('')||'<div class="panel empty"><span class="e">🗂️</span>لا توجد خانات — أضف خانة جديدة</div>';
+
+  // payments (this month, running total resets each month)
+  ['me','n'].forEach(w=>{
+    const ps=db.pays.filter(p=>p.who===w&&mOf(p)===curMonth);
+    const asc=[...ps].sort((a,b)=>-byDate(a,b));let run=0;const rm={};asc.forEach(p=>{run+=+p.amount||0;rm[p.id]=run});
+    $(w==='me'?'pMe':'pN').textContent=fmt(sum(ps));
+    $(w==='me'?'payMe':'payN').innerHTML=ps.length?[...ps].sort(byDate).map(x=>item(x,'pay',rm[x.id])).join(''):`<div class="empty"><span class="e">💵</span>لا توجد دفعات ${w==='me'?'منك':'من نمارق'} في هذا الشهر</div>`;
+  });
+  $('payCount').textContent=db.pays.filter(p=>mOf(p)===curMonth).length+' دفعة';
+
+  $('installBtn').style.display=isStandalone()?'none':'';
+}
+function item(x,type,run){
+  const col=type==='exp'?'var(--gold)':type==='debt'?'var(--red)':(x.who==='me'?'var(--gold2)':'var(--grn)');
+  let t=type==='exp'?(x.note||'مصروف'):type==='pay'?(x.note||('دفعة من '+(x.who==='me'?'عندي':'نمارق'))):((x.to||'دين')+(x.note?' — '+x.note:''));
+  let d=dshow(x.date)+(run!=null?` · <span class="run">إجمالي الشهر بعدها: <span class="num">${fmt(run)}</span></span>`:'');
+  return `<div class="item"><span class="dot" style="background:${col};color:${col}"></span>
+    <div class="info"><div class="t">${esc(t)}</div><div class="d">${d}</div></div>
+    <div class="a num" style="color:${col}">${fmt(x.amount)}</div>
+    <button class="x" onclick="delItem('${type}','${x.id}')" aria-label="حذف">🗑️</button></div>`;
+}
+function toggleCat(id){openCats.has(id)?openCats.delete(id):openCats.add(id);$('cat_'+id).classList.toggle('open')}
+
+/* ================= modals ================= */
+function showModal(h){$('sheet').innerHTML=h;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show');delete $('sheet').dataset.log}
+const head=t=>`<h3>${t}<button class="close" onclick="closeModal()">✕</button></h3>`;
+const defDate=()=>curMonth===today().slice(0,7)?today():curMonth+'-01';
+const fAmt=()=>`<label class="f">المبلغ (ريال)</label><input id="fAmt" class="amt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00">`;
+const fDate=(v)=>`<label class="f">التاريخ <span style="font-weight:500">(يحدد الشهر اللي ينحسب فيه)</span></label><input id="fDate" type="date" value="${v||defDate()}">`;
+const fNote=ph=>`<label class="f">التفاصيل</label><textarea id="fNote" placeholder="${ph}"></textarea>`;
+const foot=(fn,l='حفظ ✓')=>`<div class="foot"><button class="btn ghost" onclick="closeModal()">إلغاء</button><button class="btn main" onclick="${fn}">${l}</button></div>`;
+function readAmt(){const v=parseFloat($('fAmt').value);if(!(v>0)){$('fAmt').focus();toast('اكتب مبلغ صحيح');return null}return r2(v)}
+const focusAmt=()=>setTimeout(()=>{try{$('fAmt').focus()}catch(e){}},300);
+function pick(group,el){document.querySelectorAll('#'+group+' .chip, #'+group+' button').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+const goMonthOf=d=>{if(d&&d.slice(0,7)!==curMonth){curMonth=d.slice(0,7)}};
+
+let selCat=null;
+function openExpense(catId){
+  if(!db.cats.length){toast('أضف خانة أولاً');return openCat()}
+  selCat=catId||selCat||db.cats[0].id; if(!db.cats.find(c=>c.id===selCat))selCat=db.cats[0].id;
+  showModal(head('➕ مصروف جديد')+`<label class="f">الخانة</label><div class="chips" id="catChips">${db.cats.map(c=>`<button class="chip ${c.id===selCat?'on':''}" onclick="pick('catChips',this);selCat='${c.id}'">${esc(c.emoji)} ${esc(c.name)}</button>`).join('')}</div>`+
+    fAmt()+`<div class="hint">يتقسم تلقائياً: <b>النص عليك والنص على نمارق</b> — في نفس الشهر فقط</div>`+fDate()+fNote('مثلاً: رسوم مدرسة، ملابس، علاج…')+foot('saveExpense()'));focusAmt();
+}
+function saveExpense(){const a=readAmt();if(a==null)return;const d=$('fDate').value||today();
+  db.exp.push({id:uid(),catId:selCat,amount:a,date:d,note:$('fNote').value.trim(),ts:Date.now()});
+  openCats.add(selCat);goMonthOf(d);closeModal();save();toast(`تم ✓ — نص كل واحد ${fmt(a/2)}`)}
+
+let payWho='n';
+function openPay(who){
+  payWho=who||'n';
+  showModal(head('💵 تسجيل دفعة')+`<label class="f">مين دفع؟</label><div class="seg" id="whoSeg">
+    <button class="${payWho==='me'?'on':''}" onclick="pick('whoSeg',this);payWho='me';payHint()">🙋‍♂️ أنا</button>
+    <button class="${payWho==='n'?'on':''}" onclick="pick('whoSeg',this);payWho='n';payHint()">🙋‍♀️ نمارق</button></div>`+
+    fAmt()+`<div class="hint" id="payHint"></div>`+fDate()+fNote('مثلاً: تحويل بنكي، كاش…')+foot('savePay()'));
+  payHint();$('fDate').addEventListener('change',payHint);focusAmt();
+}
+function payHint(){const d=($('fDate')&&$('fDate').value)||defDate(),m=d.slice(0,7);
+  const paid=sum(db.pays.filter(p=>p.who===payWho&&mOf(p)===m));
+  $('payHint').innerHTML=`تنضاف على اللي دفعته ${payWho==='me'?'أنت':'نمارق'} في <b>${mLabel(m)}</b> (حالياً <b>${fmt(paid)}</b> ريال)`}
+function savePay(){const a=readAmt();if(a==null)return;const d=$('fDate').value||today();
+  db.pays.push({id:uid(),who:payWho,amount:a,date:d,note:$('fNote').value.trim(),ts:Date.now()});
+  goMonthOf(d);closeModal();save();
+  toast(`تم ✓ — ${payWho==='me'?'دفعت':'نمارق دفعت'} في ${mLabel(d.slice(0,7))}: ${fmt(sum(db.pays.filter(p=>p.who===payWho&&mOf(p)===d.slice(0,7))))}`)}
+
+function openDebt(){
+  showModal(head('📌 دين جديد')+`<div class="note">للعلم فقط — لا يدخل في القسمة</div>`+
+    `<label class="f">لمن / الجهة</label><input id="fTo" placeholder="مثلاً: البنك، فلان…">`+fAmt()+`<label class="f">التاريخ</label><input id="fDate" type="date" value="${today()}">`+fNote('تفاصيل الدين…')+foot('saveDebt()'));
+}
+function saveDebt(){const a=readAmt();if(a==null)return;
+  db.debts.push({id:uid(),to:$('fTo').value.trim(),amount:a,date:$('fDate').value||today(),note:$('fNote').value.trim(),ts:Date.now()});
+  closeModal();save();toast('تم حفظ الدين ✓')}
+
+const EMOJIS=['👧','👦','🧒','👶','🏠','🏫','🛒','💊','🚗','👕','🍽️','🎁','✈️','📱','⚡','💡','🧸','📁'];
+let selEmoji='📁',editCat=null;
+function openCat(id){
+  editCat=id||null;const c=id?db.cats.find(x=>x.id===id):null;selEmoji=c?c.emoji:'📁';
+  showModal(head(c?'✏️ تعديل الخانة':'🗂️ خانة جديدة')+`<label class="f">اسم الخانة</label><input id="fName" value="${c?esc(c.name):''}" placeholder="مثلاً: البيت، المدارس…">`+
+    `<label class="f">الأيقونة</label><div class="chips emojis" id="emo">${EMOJIS.map(e=>`<button class="chip ${e===selEmoji?'on':''}" onclick="pick('emo',this);selEmoji='${e}'">${e}</button>`).join('')}</div>`+
+    `<div class="hint">مصاريف أي خانة <b>تتقسم بالنص</b> بينك وبين نمارق</div>`+foot('saveCat()'));
+}
+function saveCat(){const n=$('fName').value.trim();if(!n){$('fName').focus();return toast('اكتب اسم الخانة')}
+  if(editCat){const c=db.cats.find(x=>x.id===editCat);c.name=n;c.emoji=selEmoji}else{const id=uid();db.cats.push({id,name:n,emoji:selEmoji});openCats.add(id)}
+  closeModal();save();toast('تم حفظ الخانة ✓')}
+
+/* ================= months summary ================= */
+function openMonths(){
+  const keys=monthKeys().reverse();
+  const body=keys.map(m=>{const c=monthCalc(m);
+    const s=(r,a)=>r>0?`<span style="color:var(--gold2)">${a} <b class="num">${fmt(r)}</b></span>`:r<0?`<span style="color:#7ff0ff">زيادة <b class="num">${fmt(-r)}</b></span>`:`<span style="color:var(--grn)">✅ مسدّد</span>`;
+    return `<div class="mcard" onclick="curMonth='${m}';closeModal();render();scrollTo({top:0,behavior:'smooth'})">
+      <div class="mh"><span>${mLabel(m)}${m===curMonth?' <span class="badge b-exp">المعروض</span>':''}</span><span class="num">${fmt(c.total)}</span></div>
+      <div class="mg"><div>🙋‍♂️ أنا دفعت <b class="num">${fmt(c.me)}</b><br>${s(c.meRem,'باقي عليّ')}</div>
+      <div>🙋‍♀️ نمارق دفعت <b class="num">${fmt(c.n)}</b><br>${s(c.nRem,'باقي عليها')}</div></div></div>`}).join('');
+  showModal(head('📊 ملخص كل شهر')+`<div class="hint" style="margin:-4px 2px 12px">كل شهر محسوب لوحده — اضغط على أي شهر لفتحه</div>`+body);
+}
+
+/* ================= delete + undo ================= */
+let undoSnap=null,undoTimer=null;
+function delItem(type,id){
+  undoSnap=JSON.stringify(db);const k={exp:'exp',pay:'pays',debt:'debts'}[type];
+  db[k]=db[k].filter(x=>x.id!==id);const inLog=$('sheet').dataset.log;save();toast('تم الحذف',true);
+  if($('modal').classList.contains('show')&&inLog)openLog(logF);
+}
+function delCat(id){
+  const c=db.cats.find(x=>x.id===id),n=db.exp.filter(e=>e.catId===id).length;
+  showModal(head('⚠️ حذف الخانة')+`<p style="line-height:1.9">سيتم حذف خانة <b>${esc(c.name)}</b>${n?` ومعها <b>${n}</b> مصروف (من كل الشهور)`:''}.<br><span style="color:var(--mut);font-size:13px">تقدر تتراجع خلال 5 ثواني بعد الحذف.</span></p>`+
+    `<div class="foot"><button class="btn ghost" onclick="closeModal()">إلغاء</button><button class="btn danger" onclick="confirmDelCat('${id}')">🗑️ حذف</button></div>`);
+}
+function confirmDelCat(id){undoSnap=JSON.stringify(db);db.cats=db.cats.filter(x=>x.id!==id);db.exp=db.exp.filter(e=>e.catId!==id);closeModal();save();toast('تم حذف الخانة',true)}
+function toast(msg,undo){
+  $('toastMsg').textContent=msg;$('toastBtn').style.display=undo?'':'none';
+  $('toastBtn').onclick=()=>{if(undoSnap){db=JSON.parse(undoSnap);undoSnap=null;save();toast('تم التراجع ✓')}};
+  $('toast').classList.add('show');clearTimeout(undoTimer);
+  undoTimer=setTimeout(()=>{$('toast').classList.remove('show');if(undo)undoSnap=null},undo?5000:2800);
+}
+
+/* ================= log ================= */
+let logF='all';
+function openLog(f){
+  logF=f||'all';
+  const cn=id=>{const c=db.cats.find(x=>x.id===id);return c?c.emoji+' '+c.name:'—'};
+  let a=[];
+  if(logF==='all'||logF==='exp')a.push(...db.exp.map(x=>({...x,_t:'exp'})));
+  if(logF==='all'||logF==='me')a.push(...db.pays.filter(p=>p.who==='me').map(x=>({...x,_t:'pay'})));
+  if(logF==='all'||logF==='n')a.push(...db.pays.filter(p=>p.who==='n').map(x=>({...x,_t:'pay'})));
+  if(logF==='all'||logF==='debt')a.push(...db.debts.map(x=>({...x,_t:'debt'})));
+  a.sort(byDate);
+  const g={};a.forEach(x=>{const m=mOf(x);(g[m]=g[m]||[]).push(x)});
+  const badge=x=>x._t==='exp'?'<span class="badge b-exp">مصروف</span>':x._t==='debt'?'<span class="badge b-debt">دين</span>':(x.who==='me'?'<span class="badge b-exp">دفعة مني</span>':'<span class="badge b-pay">دفعة نمارق</span>');
+  const col=x=>x._t==='exp'?'var(--gold)':x._t==='debt'?'var(--red)':(x.who==='me'?'var(--gold2)':'var(--grn)');
+  const body=Object.keys(g).map(m=>{
+    const ex=sum(g[m].filter(x=>x._t==='exp'));
+    return `<div class="lg"><span>${mLabel(m)}</span>${ex?`<span style="color:var(--mut);font-size:12px">مصاريف: <span class="num">${fmt(ex)}</span></span>`:''}</div>`+g[m].map(x=>{
+      const t=x._t==='exp'?cn(x.catId)+(x.note?' — '+x.note:''):x._t==='pay'?(x.note||('دفعة من '+(x.who==='me'?'عندي':'نمارق'))):((x.to||'دين')+(x.note?' — '+x.note:''));
+      const extra=x._t==='exp'?` · النص <span class="num">${fmt(x.amount/2)}</span>`:'';
+      return `<div class="item"><span class="dot" style="background:${col(x)};color:${col(x)}"></span><div class="info"><div class="t">${esc(t)}</div><div class="d">${dshow(x.date)}${badge(x)}${extra}</div></div><div class="a num" style="color:${col(x)}">${fmt(x.amount)}</div><button class="x" onclick="delItem('${x._t}','${x.id}')">🗑️</button></div>`}).join('')}).join('');
+  const chip=(k,l)=>`<button class="chip ${logF===k?'on':''}" onclick="openLog('${k}')">${l}</button>`;
+  showModal(head('📜 السجل الكامل')+`<div class="chips" style="margin-bottom:4px">${chip('all','الكل')}${chip('exp','المصاريف')}${chip('me','دفعاتي')}${chip('n','دفعات نمارق')}${chip('debt','الديون')}</div>`+(body||'<div class="empty"><span class="e">📜</span>لا توجد عمليات بعد</div>'));
+  $('sheet').dataset.log='1';
+}
+
+/* ================= backup ================= */
+function openBackup(){
+  showModal(head('💾 نسخة احتياطية')+`<p style="color:var(--mut);font-size:14px;line-height:1.9">البيانات محفوظة على هذا الجهاز فقط. نزّل نسخة واحفظها، وتقدر تسترجعها في أي وقت أو على جوال ثاني.</p>
+   <div class="foot" style="flex-direction:column"><button class="btn main" onclick="exportData()">⬇️ تنزيل نسخة احتياطية</button>
+   <label class="btn" style="cursor:pointer">⬆️ استرجاع من نسخة<input type="file" accept=".json,application/json" style="display:none" onchange="importData(this)"></label></div>`);
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'}),name=`family-expenses-${today()}.json`;
+  try{const file=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'نسخة مصاريف الشهر'}).catch(()=>{});return}}catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function importData(inp){
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.cats)throw 0;undoSnap=JSON.stringify(db);db=normalize(d);closeModal();save();toast('تم الاسترجاع',true)}catch(e){toast('الملف غير صالح')}};
+  r.readAsText(f);
+}
+
+/* ================= install (PWA) ================= */
+let deferredPrompt=null;
+function isStandalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.userAgent.includes('Macintosh')&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+addEventListener('appinstalled',()=>{deferredPrompt=null;$('installBtn').style.display='none';toast('تم حفظ التطبيق على جوالك ✨')});
+function waitForPrompt(ms){if(deferredPrompt)return Promise.resolve(deferredPrompt);return new Promise(res=>{const h=e=>{e.preventDefault();deferredPrompt=e;res(e)};addEventListener('beforeinstallprompt',h,{once:true});setTimeout(()=>{removeEventListener('beforeinstallprompt',h);res(deferredPrompt)},ms)})}
+async function installApp(){
+  if(isStandalone())return toast('التطبيق محفوظ على جوالك ✓');
+  if(isIOS){const p=$('iosPointer');p.classList.add('show');setTimeout(()=>p.classList.remove('show'),6000);return}
+  const b=$('installBtn');b.disabled=true;const ev=await waitForPrompt(4000);b.disabled=false;
+  if(ev){ev.prompt();const ch=await ev.userChoice;deferredPrompt=null;if(ch&&ch.outcome==='accepted')b.style.display='none'}
+  else toast('التطبيق محفوظ مسبقاً، أو المتصفح لا يدعم الحفظ — جرّب Chrome');
+}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ================= cloud sync (Firebase Firestore) ================= */
+const SYNC_KEY='family_expenses_sync_code_v1';
+let pushTimer=null,remoteHooked=false,pendingCode=null,pendingRemote=null;
+const getCode=()=>{try{return localStorage.getItem(SYNC_KEY)||''}catch(e){return''}};
+function setCode(c){c=(c||'').trim().toUpperCase();try{c?localStorage.setItem(SYNC_KEY,c):localStorage.removeItem(SYNC_KEY)}catch(e){}syncUI();return c}
+function genCode(){const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=ch[Math.floor(Math.random()*ch.length)];return c}
+function syncUI(){const c=getCode();$('syncDot').classList.toggle('on',!!c);$('syncCodeLbl').textContent=c?`(${c})`:''}
+const waitCloud=()=>window.CloudSync?Promise.resolve():new Promise(r=>addEventListener('cloudsync-ready',r,{once:true}));
+function cloudPush(){const code=getCode();if(!code||!window.CloudSync)return;clearTimeout(pushTimer);
+  pushTimer=setTimeout(()=>window.CloudSync.ready.then(u=>{if(u)window.CloudSync.pushState(code,db)}),700)}
+function applyRemote(data){if(!data||!data.state||!Array.isArray(data.state.cats))return;
+  applyingRemote=true;db=normalize(data.state);save();applyingRemote=false;
+  if($('modal').classList.contains('show')&&$('sheet').dataset.log)openLog(logF)}
+function hookRemote(code){if(!remoteHooked){window.CloudSync.onRemoteUpdate(applyRemote);remoteHooked=true}window.CloudSync.watchCode(code)}
+const hasData=st=>st&&((st.exp||[]).length||(st.pays||[]).length||(st.debts||[]).length);
+async function linkDevice(code){
+  if(!/^[A-Z0-9]{6}$/.test(code))return toast('الرمز لازم يكون 6 خانات (حروف وأرقام إنجليزية)');
+  toast('جاري الاتصال بالسحابة…');
+  await waitCloud();const user=await window.CloudSync.ready;
+  if(!user)return toast('تعذّر الاتصال بالمزامنة — تأكد من الإنترنت');
+  const remote=await window.CloudSync.pullOnce(code);
+  const rHas=remote&&remote.state&&hasData(remote.state), lHas=hasData(db);
+  if(rHas&&lHas){pendingCode=code;pendingRemote=remote;
+    return showModal(head('☁️ الرمز فيه بيانات محفوظة')+`<p style="color:var(--mut);font-size:14px;line-height:1.9;text-align:center">في بيانات في السحابة وفي بيانات على هذا الجهاز. تختار أنهي؟</p>
+      <div class="foot" style="flex-direction:column"><button class="btn main" onclick="useCloud()">☁️ استخدم بيانات السحابة</button>
+      <button class="btn" onclick="useLocal()">📱 ارفع بيانات هذا الجهاز بدلها</button></div>`)}
+  if(rHas)applyRemote(remote);else{const ok=await window.CloudSync.pushState(code,db);if(!ok)return toast('تعذّر رفع البيانات — تأكد من الإنترنت')}
+  finishLink(code);
+}
+function useCloud(){applyRemote(pendingRemote);finishLink(pendingCode)}
+async function useLocal(){const ok=await window.CloudSync.pushState(pendingCode,db);if(!ok)return toast('تعذّر رفع البيانات');finishLink(pendingCode)}
+function finishLink(code){setCode(code);hookRemote(code);closeModal();render();toast(`تم الربط ✅ رمز المزامنة: ${code}`)}
+function openSync(){
+  const c=getCode();
+  showModal(head('🔗 مزامنة بين الأجهزة')+(c?
+    `<p style="color:var(--mut);font-size:14px;line-height:1.9;text-align:center">هذا الجهاز مربوط بالرمز التالي — اكتبه في أي جوال ثاني يشوف نفس البيانات ويتحدث تلقائياً.</p>
+     <div class="sync-code num">${c}</div>
+     <div class="foot" style="margin-top:0"><button class="btn" onclick="copyCode()">📋 نسخ الرمز</button><button class="btn danger" onclick="unlink()">⛓️‍💥 فك الربط</button></div>`:
+    `<p style="color:var(--mut);font-size:14px;line-height:1.9;text-align:center">أنشئ رمزاً جديداً لأول مرة، أو اكتب رمزاً موجوداً من جهاز ثاني.</p>
+     <div class="foot" style="margin-top:0"><button class="btn main" onclick="linkDevice(genCode())">✨ إنشاء رمز جديد</button></div>`)+
+    `<label class="f">${c?'تبي تغيّر الرمز؟ اكتب رمزاً آخر':'أو اكتب رمز مزامنة (6 خانات)'}</label>
+     <input id="codeIn" class="code-in" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123">
+     <div class="foot"><button class="btn ghost" onclick="closeModal()">إغلاق</button><button class="btn main" onclick="linkTyped()">ربط</button></div>`);
+}
+function linkTyped(){const v=$('codeIn').value.trim().toUpperCase();if(v&&v===getCode())return closeModal();linkDevice(v)}
+async function copyCode(){try{await navigator.clipboard.writeText(getCode());toast('تم نسخ الرمز 📋')}catch(e){toast(getCode())}}
+function unlink(){setCode('');if(window.CloudSync)window.CloudSync.watchCode('');closeModal();toast('تم فك الربط — البيانات باقية على هذا الجهاز')}
+async function initSync(){syncUI();const c=getCode();if(!c)return;await waitCloud();const u=await window.CloudSync.ready;if(!u)return;
+  hookRemote(c)}
+
+render();
+initSync();
+</script>
+</body>
+</html>
